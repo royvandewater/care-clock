@@ -46,3 +46,5 @@ minimumReleaseAgeExclude:
   - '@esbuild/*'
   # Remove on or after 2026-08-07, once 8.5.23 clears the 14-day minimumReleaseAge.
   - postcss@8.5.23
+  # Remove on or after 2026-12-26, once 4.13.26 clears the 14-day minimumReleaseAge.
+  - hono@4.13.26
