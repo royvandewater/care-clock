@@ -32,3 +32,4 @@ Feature: Edit activity
     And I click the "Delete" button exactly
     Then I should not see "Alice"
     And I should see "All activities are uploaded."
+    And no page errors should have occurred
