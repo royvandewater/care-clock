@@ -65,3 +65,7 @@ Then("I should see {string}", async ({ page }, text: string) => {
 Then("I should not see {string}", async ({ page }, text: string) => {
   await expect(page.getByText(text)).not.toBeVisible();
 });
+
+Then("no page errors should have occurred", async ({ pageErrors }) => {
+  expect(pageErrors).toEqual([]);
+});

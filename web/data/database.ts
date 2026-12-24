@@ -52,10 +52,10 @@ export const deleteActivityFromIndexedDB = async (database: IDBDatabase, id: str
 };
 
 export const getActivityFromIndexedDB = async (database: IDBDatabase, id: string) => {
-  return new Promise<Activity>((resolve, reject) => {
+  return new Promise<Activity | null>((resolve, reject) => {
     const activitiesStore = database.transaction("activities", "readonly").objectStore("activities");
     const request = activitiesStore.get(id);
-    request.onsuccess = () => resolve(parseActivity(request.result));
+    request.onsuccess = () => resolve(request.result ? parseActivity(request.result) : null);
     request.onerror = () => reject(request.error);
   });
 };
